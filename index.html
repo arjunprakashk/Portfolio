@@ -150,9 +150,6 @@
         </div>
     </div>
 
-    <!-- THREE.JS BACKGROUND CANVAS -->
-    <canvas id="bg-canvas"></canvas>
-
     <!-- 3D THEME TRANSITION OVERLAY -->
     <div class="theme-transition-overlay" id="themeOverlay"></div>
 
@@ -284,75 +281,31 @@
         <div class="container hero-grid">
 
             <div class="hero-text">
-                <span class="small">— HELLO WORLD</span>
                 <h1 class="hero-title">
-                    I am Arjun,<br>
+                    Hello, I am<br>
+                    Arjun K,<br>
+                    <span class="hero-role-muted"><span id="typing"></span></span>
                 </h1>
-                <h2 class="hero-subtitle">
-                    a <span id="typing"></span>
-                </h2>
 
-                <div class="socials-glass">
-                    <a href="https://github.com/arjunprakashk" target="_blank" class="glass-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                            </path>
-                        </svg>
-                        GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/arjun-k-prakash" target="_blank" class="glass-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
-                            </path>
-                            <rect x="2" y="9" width="4" height="12"></rect>
-                            <circle cx="4" cy="4" r="2"></circle>
-                        </svg>
-                        LinkedIn
-                    </a>
-                    <a href="mailto:arjunprakashk7@gmail.com" class="glass-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                            </path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg>
-                        Email
-                    </a>
-                    <a href="https://linktr.ee/arjunz" target="_blank" class="glass-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                        Linktree
-                    </a>
-                    <a href="https://www.instagram.com/_.arjunz._/" target="_blank" class="glass-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                        </svg>
-                        Instagram
-                    </a>
+                <p class="hero-bio">
+                    Full Stack Developer specializing in Python, Django, React &amp; Next.js,
+                    currently building scalable ERP systems at Smart Up Learning Venture.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="hero-cta-btn" data-scroll-to="projects">View my works</a>
                 </div>
             </div>
 
-            <div class="hero-image-wrapper">
-                <div class="hero-image-3d">
-                    <div class="hero-image-glare"></div>
-                    <img src="/images/profile.jpg" alt="Arjun Profile">
+            <div class="hero-cards">
+                <div class="hero-card hero-card-primary" role="button" tabindex="0" aria-label="Swap portrait">
+                    <img id="heroPrimaryImg" src="/images/profile.jpg" alt="Arjun K Portrait">
                 </div>
-                <div class="hero-image-accent"></div>
+                <div class="hero-card hero-card-secondary" role="button" tabindex="0" aria-label="Swap portrait">
+                    <img id="heroSecondaryImg" src="/images/hero-bw.jpg" alt="Arjun K Monochrome Portrait">
+                </div>
             </div>
 
-        </div>
-        <div class="scroll-cue" aria-hidden="true">
-            <span>Scroll</span>
-            <div class="scroll-cue-line"></div>
         </div>
     </section>
 
@@ -407,12 +360,8 @@
                         <span class="stat-label">Projects</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number" data-countup="6">0</span><span class="stat-plus">+</span>
+                        <span class="stat-number" data-countup="11">0</span><span class="stat-plus">+</span>
                         <span class="stat-label">Months Exp</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" data-countup="15">0</span><span class="stat-plus">+</span>
-                        <span class="stat-label">Tech Stack</span>
                     </div>
                 </div>
 
@@ -424,7 +373,7 @@
             <div class="about-image-wrapper reveal-right">
                 <div class="about-image-3d">
                     <div class="about-image-glare"></div>
-                    <img src="/images/about.jpg" alt="About Arjun">
+                    <img src="/images/about-portrait.jpg" alt="About Arjun">
                 </div>
                 <div class="about-image-accent"></div>
             </div>

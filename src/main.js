@@ -47,129 +47,7 @@ function tickLenis(time) {
     if (lenis) lenis.raf(time);
 }
 
-// ================================================
-// 3D SCROLL IMAGE SEQUENCE ANIMATION
-// ezgif-73250375bd75d71b-png-split (240 PNG frames)
-// ================================================
-
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas ? canvas.getContext('2d', { alpha: true }) : null;
-
-const FRAME_COUNT = 240;
-const frames = [];
-let imagesLoadedCount = 0;
-let isFirstFrameRendered = false;
-
-// Format frame index to 3 digits (e.g. 1 -> "001", 42 -> "042", 240 -> "240")
-function getFramePath(index) {
-    const padded = String(index).padStart(3, '0');
-    return `/ezgif-73250375bd75d71b-png-split/ezgif-frame-${padded}.png`;
-}
-
-// Current & target scroll animation progress (0.0 to 1.0)
-let currentFrameProgress = 0;
-let targetFrameProgress = 0;
-let currentRenderedIndex = -1;
-
-// Size canvas with device pixel ratio support & cover-fit drawing
-function resizeCanvas() {
-    if (!canvas || !ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-
-    // Ensure high quality image scaling
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-
-    // Force re-render of current frame on resize
-    currentRenderedIndex = -1;
-    renderFrame(Math.round(currentFrameProgress * (FRAME_COUNT - 1)));
-}
-
-// Draw frame with aspect ratio preserve (cover) and crop out bottom watermark
-function drawImageProp(image) {
-    if (!ctx || !canvas || !image || !image.complete || !image.naturalWidth) return;
-
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const iw = image.naturalWidth;
-    const ih = image.naturalHeight;
-
-    // Crop out bottom 4.2% where the watermark is located
-    const cropBottom = Math.floor(ih * 0.042);
-    const effectiveH = ih - cropBottom;
-
-    // Cover math: preserve aspect ratio, fill entire viewport canvas
-    const isMobile = window.innerWidth <= 768;
-    const r = Math.max(cw / iw, ch / effectiveH);
-    const nw = iw * r;
-    const nh = effectiveH * r;
-    const cx = (cw - nw) * 0.5;
-    // On mobile devices, center the video frame slightly higher or balanced so the subject's face is prominent
-    const cy = isMobile ? Math.max(ch - nh, (ch - nh) * 0.35) : (ch - nh) * 0.5;
-
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.drawImage(image, 0, 0, iw, effectiveH, cx, cy, nw, nh);
-}
-
-// Render a specific frame index
-function renderFrame(index) {
-    const safeIndex = Math.max(0, Math.min(FRAME_COUNT - 1, index));
-    if (safeIndex === currentRenderedIndex) return;
-
-    const img = frames[safeIndex];
-    if (img && img.complete && img.naturalWidth > 0) {
-        drawImageProp(img);
-        currentRenderedIndex = safeIndex;
-    } else {
-        // Fallback to nearest loaded frame for butter-smooth visual continuity
-        for (let offset = 1; offset < 30; offset++) {
-            const prev = frames[safeIndex - offset];
-            if (prev && prev.complete && prev.naturalWidth > 0) {
-                drawImageProp(prev);
-                currentRenderedIndex = safeIndex - offset;
-                break;
-            }
-            const next = frames[safeIndex + offset];
-            if (next && next.complete && next.naturalWidth > 0) {
-                drawImageProp(next);
-                currentRenderedIndex = safeIndex + offset;
-                break;
-            }
-        }
-    }
-}
-
-// Preload initial frames for instant start, then progressively preload all remaining frames
-function preloadFrames() {
-    for (let i = 1; i <= FRAME_COUNT; i++) {
-        const img = new Image();
-        img.src = getFramePath(i);
-        img.onload = () => {
-            imagesLoadedCount++;
-            if (!isFirstFrameRendered && (i === 1 || imagesLoadedCount > 3)) {
-                isFirstFrameRendered = true;
-                renderFrame(0);
-            }
-        };
-        frames.push(img);
-    }
-}
-
-preloadFrames();
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-// Unified scroll tracking for scroll progress
+// === UNIFIED SCROLL TRACKING & ANIMATION LOOP ===
 let nativeScrollY = 0;
 window.addEventListener('scroll', () => {
     nativeScrollY = window.scrollY;
@@ -179,28 +57,9 @@ function getScrollY() {
     return lenis ? lenisScrollY : nativeScrollY;
 }
 
-// === ANIMATION LOOP ===
 function animate(time) {
     requestAnimationFrame(animate);
-
-    // Tick Lenis smooth scrolling on every frame
     tickLenis(time);
-
-    // Calculate max scrollable height
-    const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-    );
-    const scrollY = getScrollY();
-
-    // Target scroll fraction (0 to 1)
-    targetFrameProgress = Math.max(0, Math.min(1, scrollY / maxScroll));
-
-    // Smooth lerp for frame interpolation (ultra-smooth fluid scroll feel)
-    currentFrameProgress += (targetFrameProgress - currentFrameProgress) * 0.12;
-
-    const frameToRender = Math.round(currentFrameProgress * (FRAME_COUNT - 1));
-    renderFrame(frameToRender);
 }
 
 animate(0);
@@ -311,6 +170,58 @@ if (brandLink) {
     });
 }
 
+// Attach click navigation to hero CTA / data-scroll-to links
+document.querySelectorAll('[data-scroll-to]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = btn.getAttribute('data-scroll-to');
+        if (target) scrollToSection(target);
+    });
+});
+
+// === HERO PORTRAIT SWAP (Click to swap primary & secondary images) ===
+const heroPrimaryCard = document.querySelector('.hero-card-primary');
+const heroSecondaryCard = document.querySelector('.hero-card-secondary');
+const heroPrimaryImg = document.getElementById('heroPrimaryImg');
+const heroSecondaryImg = document.getElementById('heroSecondaryImg');
+
+if (heroPrimaryCard && heroSecondaryCard && heroPrimaryImg && heroSecondaryImg) {
+    let isSwapping = false;
+
+    const swapHeroPortraits = () => {
+        if (isSwapping) return;
+        isSwapping = true;
+
+        heroPrimaryCard.classList.add('is-swapping');
+        heroSecondaryCard.classList.add('is-swapping');
+
+        setTimeout(() => {
+            const tempSrc = heroPrimaryImg.getAttribute('src');
+            const tempAlt = heroPrimaryImg.getAttribute('alt');
+
+            heroPrimaryImg.setAttribute('src', heroSecondaryImg.getAttribute('src'));
+            heroPrimaryImg.setAttribute('alt', heroSecondaryImg.getAttribute('alt'));
+
+            heroSecondaryImg.setAttribute('src', tempSrc);
+            heroSecondaryImg.setAttribute('alt', tempAlt);
+
+            heroPrimaryCard.classList.remove('is-swapping');
+            heroSecondaryCard.classList.remove('is-swapping');
+            isSwapping = false;
+        }, 160);
+    };
+
+    [heroPrimaryCard, heroSecondaryCard].forEach((card) => {
+        card.addEventListener('click', swapHeroPortraits);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                swapHeroPortraits();
+            }
+        });
+    });
+}
+
 // === HAMBURGER & MOBILE DROPDOWN MENU ===
 const menuBtn = document.getElementById('menuBtn');
 const dropdown = document.getElementById('dropdownMenu');
@@ -386,8 +297,8 @@ if (lenis) {
     lenis.on('scroll', updateScrollSpy);
 }
 
-// === TYPING EFFECT ===
-const roles = ['Full Stack Developer', 'Python Developer', 'Software Developer'];
+// === TYPING EFFECT (guarded if #typing exists) ===
+const roles = ['Software Developer.', 'Full Stack Developer.'];
 const typingElement = document.getElementById('typing');
 
 let roleIndex = 0;
@@ -395,6 +306,7 @@ let charIndex = 0;
 let isDeleting = false;
 
 function typeEffect() {
+    if (!typingElement) return;
     const currentRole = roles[roleIndex];
 
     if (!isDeleting) {
@@ -417,7 +329,7 @@ function typeEffect() {
     setTimeout(typeEffect, isDeleting ? 70 : 120);
 }
 
-typeEffect();
+if (typingElement) typeEffect();
 
 // === GSAP SCROLL TRIGGER REVEALS ===
 gsap.utils.toArray('.reveal, .reveal-left, .reveal-right, .reveal-3d').forEach((el) => {
@@ -938,44 +850,38 @@ function dismissPreloader() {
     const preloader = document.getElementById('preloader');
     const body = document.body;
 
-    // Split hero text
-    Splitting({ target: '.hero-title', by: 'chars' });
-
     if (preloader) {
         preloader.classList.add('fade-out');
         body.classList.remove('loading');
     }
 
-    // Hide scroll-cue initially or animate it
-    gsap.set('.scroll-cue', { opacity: 0 });
-
     // Staggered Entrance Animation
     const heroTl = gsap.timeline();
-    heroTl.from('.hero-title .char', {
-        y: 60,
+    heroTl.from('.hero-title', {
+        y: 32,
         opacity: 0,
-        rotateX: -70,
-        stagger: 0.03,
         duration: 0.7,
-        ease: 'back.out(1.5)',
+        ease: 'power3.out',
     })
-        .from('.hero-subtitle', {
-            y: 30,
+        .from('.hero-bio', {
+            y: 20,
             opacity: 0,
             duration: 0.5,
             ease: 'power3.out',
-        }, '-=0.35')
-        .from('.socials-glass .glass-btn', {
-            y: 20,
+        }, '-=0.45')
+        .from('.hero-actions', {
+            y: 16,
             opacity: 0,
-            stagger: 0.06,
             duration: 0.45,
             ease: 'power2.out',
-        }, '-=0.25')
-        .to('.scroll-cue', {
-            opacity: 0.8,
-            duration: 0.4,
-        }, '-=0.1');
+        }, '-=0.35')
+        .from('.hero-card', {
+            y: 28,
+            opacity: 0,
+            stagger: 0.12,
+            duration: 0.65,
+            ease: 'power3.out',
+        }, '-=0.5');
 }
 
 // Brief, crisp display of splash screen (~800ms) after fonts and DOM are ready
