@@ -738,11 +738,11 @@ if (objectiveCard && !isTouchDevice) {
 // ================================================
 
 const themeToggle = document.getElementById('themeToggle');
-let isLightTheme = false;
+let isLightTheme = true;
 let isTransitioning = false;
 
 // Restore saved theme preference (default: light)
-const savedTheme = localStorage.getItem('portfolio-theme');
+const savedTheme = localStorage.getItem('portfolio-theme-v2');
 if (savedTheme === 'dark') {
     document.documentElement.removeAttribute('data-theme');
     isLightTheme = false;
@@ -755,10 +755,10 @@ function executeThemeToggle() {
     isLightTheme = !isLightTheme;
     if (isLightTheme) {
         document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('portfolio-theme', 'light');
+        localStorage.setItem('portfolio-theme-v2', 'light');
     } else {
         document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('portfolio-theme', 'dark');
+        localStorage.setItem('portfolio-theme-v2', 'dark');
     }
 }
 
