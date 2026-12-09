@@ -1,6 +1,23 @@
-# Portfolio - Arjun K
+# Portfolio - Arjun K (https://arjunk.onrender.com)
 User-agent: *
 Allow: /
 
-# Sitemap
+# Explicitly allow major search & AI discovery crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Sitemap & AI Context
 Sitemap: https://arjunk.onrender.com/sitemap.xml
+# LLMs Context: https://arjunk.onrender.com/llms.txt

@@ -1,0 +1,21 @@
+{
+  "name": "Arjun K — Full Stack Developer Portfolio",
+  "short_name": "Arjun K",
+  "description": "Official portfolio of Arjun K, Full Stack Developer specializing in Python, Django, React, Next.js, and Frappe Cloud.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06080d",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "/images/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

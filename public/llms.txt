@@ -1,0 +1,27 @@
+# Arjun K — Full Stack Developer
+
+> Official portfolio of Arjun K (also known as Arjun K Prakash / Arjun Kurungodathil), a B.Sc. Computer Science graduate and Full Stack Developer from Malappuram, Kerala, India.
+
+- Canonical Portfolio: https://arjunk.onrender.com/
+- Email: arjunprakashk7@gmail.com
+- Resume (PDF): https://arjunk.onrender.com/files/ArjunK_Python.pdf
+
+## Summary
+Arjun K is a Full Stack Developer specializing in Python, Django, Django REST Framework, React, Next.js, MySQL, PostgreSQL, REST APIs, and Frappe Cloud. He currently works as a Junior Software Developer at Smart Up Learning Venture Pvt Ltd in Kochi, Kerala, building a custom Next.js ERP application integrated with Frappe Cloud.
+
+## Experience
+- **Junior Software Developer** — Smart Up Learning Venture Pvt Ltd, Kochi (Feb 2026 – Present): Custom Next.js ERP frontend integrated with Frappe Cloud, custom database modules, admission management, invoicing, and business automation.
+- **Python Full Stack Development Training** — One Team Solutions, Calicut (May 2025 – Nov 2025): Python, Django, REST APIs, SQLite, deployment optimization.
+- **Full Stack Development Intern** — Grapesgenix Technical Solutions Pvt. Ltd, Thrissur (Oct 2024 – Jan 2025): Python, Django, Django REST Framework, React, MySQL.
+
+## Featured Projects
+- [Custom ERP Frontend](https://smartuplearning.net/auth/login): Production Next.js + Frappe Cloud ERP frontend with admission management and automated invoicing.
+- [PawsNest](https://pawsnest-frontend.onrender.com): Pet adoption platform built with React, Django, DRF, and WebSockets ([GitHub](https://github.com/arjunprakashk/PawsNest--Frontend)).
+- [Thrift App](https://github.com/arjunprakashk/Thrift_App-Project): Full-featured e-commerce platform using Django, MySQL, JavaScript, and Razorpay payments.
+- Endur Track: React Native mobile app for gypsum ceiling measurement and cost estimation with offline support.
+
+## Verified Profiles
+- [GitHub](https://github.com/arjunprakashk)
+- [LinkedIn](https://www.linkedin.com/in/arjun-k-prakash)
+- [Instagram](https://www.instagram.com/_.arjunz._/)
+- [Linktree](https://linktr.ee/arjunz)

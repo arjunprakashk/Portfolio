@@ -1,14 +1,11 @@
 /* ================================================
-   MAIN.JS — Three.js Scene + UI Interactions
-   Portfolio 3D — Vite + Three.js + Lenis
+   MAIN.JS — Interactive UI + Scroll Animations
+   Portfolio 3D — Vite + GSAP + Lenis
 ================================================ */
 
-import * as THREE from 'three';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Splitting from 'splitting';
-import 'splitting/dist/splitting.css';
 import { CountUp } from 'countup.js';
 import emailjs from '@emailjs/browser';
 
@@ -170,11 +167,11 @@ if (brandLink) {
     });
 }
 
-// Attach click navigation to hero CTA / data-scroll-to links
-document.querySelectorAll('[data-scroll-to]').forEach((btn) => {
+// Attach click navigation to hero CTA / data-scroll-to / footer section links
+document.querySelectorAll('[data-scroll-to], .footer-links a[href^="#"]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const target = btn.getAttribute('data-scroll-to');
+        const target = btn.getAttribute('data-scroll-to') || (btn.getAttribute('href') || '').replace('#', '');
         if (target) scrollToSection(target);
     });
 });
@@ -297,13 +294,13 @@ if (lenis) {
     lenis.on('scroll', updateScrollSpy);
 }
 
-// === TYPING EFFECT (guarded if #typing exists) ===
-const roles = ['Software Developer.', 'Full Stack Developer.'];
+// === TYPING EFFECT (preserves static SSR fallback text on initial paint) ===
+const roles = ['Full Stack Developer.', 'Software Developer.'];
 const typingElement = document.getElementById('typing');
 
 let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+let charIndex = roles[0].length;
+let isDeleting = true;
 
 function typeEffect() {
     if (!typingElement) return;
@@ -314,7 +311,9 @@ function typeEffect() {
         charIndex++;
 
         if (charIndex === currentRole.length) {
-            setTimeout(() => (isDeleting = true), 1500);
+            isDeleting = true;
+            setTimeout(typeEffect, 1800);
+            return;
         }
     } else {
         typingElement.textContent = currentRole.substring(0, charIndex - 1);
@@ -326,10 +325,13 @@ function typeEffect() {
         }
     }
 
-    setTimeout(typeEffect, isDeleting ? 70 : 120);
+    setTimeout(typeEffect, isDeleting ? 60 : 100);
 }
 
-if (typingElement) typeEffect();
+if (typingElement) {
+    typingElement.textContent = roles[0];
+    setTimeout(typeEffect, 1800);
+}
 
 // === GSAP SCROLL TRIGGER REVEALS ===
 gsap.utils.toArray('.reveal, .reveal-left, .reveal-right, .reveal-3d').forEach((el) => {
@@ -884,9 +886,9 @@ function dismissPreloader() {
         }, '-=0.5');
 }
 
-// Brief, crisp display of splash screen (~800ms) after fonts and DOM are ready
+// Fast splash dismissal so LCP hero content is not blocked
 function initPreloaderDismissal() {
-    const minDelay = 800;
+    const minDelay = 150;
     const startTime = performance.now();
 
     const proceed = () => {
@@ -898,7 +900,7 @@ function initPreloaderDismissal() {
     if (document.fonts && document.fonts.ready) {
         Promise.race([
             document.fonts.ready,
-            new Promise(res => setTimeout(res, 1000))
+            new Promise(res => setTimeout(res, 300))
         ]).then(proceed).catch(proceed);
     } else {
         setTimeout(dismissPreloader, minDelay);
